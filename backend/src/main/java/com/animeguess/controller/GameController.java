@@ -6,8 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/games")
-@CrossOrigin(origins = "http://localhost:5173") // Vue dev server port
+@RequestMapping("/api/games")
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:5174"}) // Vue dev server ports
 public class GameController {
     
     private final GameService gameService;
@@ -17,8 +17,11 @@ public class GameController {
     }
     
     @PostMapping("/start")
-    public ResponseEntity<Game> startNewGame() {
-        Game game = gameService.startNewGame();
+    public ResponseEntity<Game> startNewGame(
+            @RequestParam(required = false) Integer startYear,
+            @RequestParam(required = false) Integer endYear,
+            @RequestParam(required = false) String difficulty) {
+        Game game = gameService.startNewGameWithFilters(startYear, endYear, difficulty);
         return ResponseEntity.ok(game);
     }
     

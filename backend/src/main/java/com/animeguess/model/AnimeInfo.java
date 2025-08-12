@@ -1,6 +1,8 @@
 package com.animeguess.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+import java.util.ArrayList;
 
 public class AnimeInfo {
     private String title;
@@ -15,6 +17,11 @@ public class AnimeInfo {
     
     @JsonProperty("title_japanese")
     private String titleJapanese;
+    
+    @JsonProperty("title_synonyms")
+    private List<String> titleSynonyms = new ArrayList<>();
+    
+    private List<String> chineseTitles = new ArrayList<>();
     
     // Constructors
     public AnimeInfo() {}
@@ -43,4 +50,10 @@ public class AnimeInfo {
     
     public String getTitleJapanese() { return titleJapanese; }
     public void setTitleJapanese(String titleJapanese) { this.titleJapanese = titleJapanese; }
+    
+    public List<String> getTitleSynonyms() { return titleSynonyms; }
+    public void setTitleSynonyms(List<String> titleSynonyms) { this.titleSynonyms = titleSynonyms; }
+    
+    public List<String> getChineseTitles() { return chineseTitles; }
+    public void setChineseTitles(List<String> chineseTitles) { this.chineseTitles = chineseTitles; }
 }
